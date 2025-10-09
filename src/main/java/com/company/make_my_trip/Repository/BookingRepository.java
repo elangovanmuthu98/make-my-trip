@@ -15,7 +15,7 @@ import org.springframework.data.jpa.repository.Query;
  * @author Elangovan
  */
 public interface BookingRepository extends JpaRepository<Booking, Integer> {
-    @Query(value = "select * from bookings where journeyDate =:journeyDateInput and transportId =:transportIdInput",nativeQuery = true)
+    @Query(nativeQuery = true,value = "SELECT * FROM bookings WHERE journey_date LIKE %:journeyDateInput% AND transport_transport_id LIKE %:transportIdInput%")
     List<Booking> findBookings(LocalDate journeyDateInput, Integer transportIdInput);
 
     
